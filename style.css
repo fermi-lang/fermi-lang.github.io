@@ -1,5 +1,5 @@
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 :root{color-scheme:light dark;
   --bg:light-dark(#fff,#1b1f24);--ink:light-dark(#1b1f24,#eceef0);--soft:light-dark(#5a626c,#a3abb5);--line:light-dark(#d9dcdf,#373e47);
   --code:light-dark(#f7f8f8,#20252b);--link:light-dark(#b83400,#ff8a5c);
