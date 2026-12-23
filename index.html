@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fermi programming language</title>
+<meta name="claude:search" content="Fermi is a compiled, statically typed programming language with Python-like syntax, for simulations, data processing and numerical work. Free download for Windows.">
+<meta name="description" content="Fermi is a compiled, statically typed programming language with Python-like syntax, for simulations, data processing and numerical work. Free download for Windows.">
+<meta property="og:title" content="Fermi programming language">
+<meta property="og:description" content="Fermi is a compiled, statically typed programming language with Python-like syntax, for simulations, data processing and numerical work. Free download for Windows.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://fermi-lang.github.io/">
+<meta property="og:image" content="https://fermi-lang.github.io/icon-180.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30">Fermi</a>
+  <nav><a href="learn.html">Guide</a><a href="index.html#performance">Performance</a><a href="index.html#install">Install</a><a class="wide" href="https://github.com/gabrieleduww-lang/fermi-downloads/releases">Releases</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="words">
+    <h1>A compiled language with Python-like syntax</h1>
+    <p class="lead">Fermi is a statically typed programming language that compiles to native Windows programs. The syntax is derived from Python. In most of our benchmarks, release builds run close to the speed of C++ and Rust.</p>
+    <p>Fermi is designed for simulations, data processing, numerical work and small tools.</p>
+    <p class="actions"><a class="button" href="https://github.com/gabrieleduww-lang/fermi-downloads/releases/latest/download/FermiSetup.exe">Download for Windows</a><a href="learn.html">Read the guide</a></p>
+    <p class="small">64-bit Windows, 2.5 MB, free of charge</p>
+  </div>
+  <figure>
+    <canvas id="pile" role="img" aria-label="Neutrons scattering inside the Fermi logo, a letter F made of bricks"></canvas>
+    <figcaption>Enrico Fermi's first reactor, in 1942, was a pile of graphite bricks with uranium in it.</figcaption>
+  </figure>
+</section>
+
+<section id="syntax">
+  <h2>Syntax</h2>
+  <div>
+    <p class="lead">If you know Python, you can already read Fermi.</p>
+    <p>Indentation, loops, lists, dictionaries and f-strings work the way they do in Python. The main additions are types, which the compiler infers for most variables, and the keywords <code>let</code> and <code>var</code>, which separate constants from variables.</p>
+    <div class="pair">
+      <div class="code"><p>Python</p><pre tabindex="0"><code><span class=k>from</span> dataclasses <span class=k>import</span> dataclass
+
+@dataclass
+<span class=k>class</span> <span class=t>Isotope</span>:
+    name: <span class=t>str</span>
+    half_life: <span class=t>float</span>     <span class=c># in years</span>
+
+    <span class=k>def</span> <span class=b>left</span>(<span class=k>self</span>, years):
+        <span class=k>return</span> <span class=b>pow</span>(<span class=n>0.5</span>, years / <span class=k>self</span>.half_life)
+
+isotopes = [
+    <span class=t>Isotope</span>(<span class=s>"Co-60"</span>, <span class=n>5.27</span>),
+    <span class=t>Isotope</span>(<span class=s>"Sr-90"</span>, <span class=n>28.91</span>),
+    <span class=t>Isotope</span>(<span class=s>"Cs-137"</span>, <span class=n>30.05</span>),
+]
+
+<span class=k>for</span> i <span class=k>in</span> isotopes:
+    part = <span class=b>round</span>(<span class=n>100</span> * i.<span class=b>left</span>(<span class=n>10</span>), <span class=n>1</span>)
+    <span class=b>print</span>(<span class=s>f"</span>{i.name}<span class=s>: </span>{part}<span class=s>% after 10 years"</span>)</code></pre></div>
+      <div class="code"><p>Fermi</p><pre tabindex="0"><code><span class=k>struct</span> <span class=t>Isotope</span>:
+    name: <span class=t>str</span>
+    half_life: <span class=t>float</span>     <span class=c># in years</span>
+
+    <span class=k>fn</span> <span class=b>left</span>(<span class=k>self</span>, years: <span class=t>float</span>) -&gt; <span class=t>float</span>:
+        <span class=k>return</span> <span class=b>pow</span>(<span class=n>0.5</span>, years / <span class=k>self</span>.half_life)
+
+<span class=k>let</span> isotopes = [
+    <span class=t>Isotope</span>(<span class=s>"Co-60"</span>, <span class=n>5.27</span>),
+    <span class=t>Isotope</span>(<span class=s>"Sr-90"</span>, <span class=n>28.91</span>),
+    <span class=t>Isotope</span>(<span class=s>"Cs-137"</span>, <span class=n>30.05</span>),
+]
+
+<span class=k>for</span> i <span class=k>in</span> isotopes:
+    <span class=k>let</span> part = <span class=b>round</span>(<span class=n>100</span> * i.<span class=b>left</span>(<span class=n>10</span>), <span class=n>1</span>)
+    <span class=b>print</span>(<span class=s>f"</span>{i.name}<span class=s>: </span>{part}<span class=s>% after 10 years"</span>)</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<section id="performance">
+  <h2>Performance</h2>
+  <div>
+    <p class="lead">In seven of ten benchmark programs, a Fermi release build took between 0.9 and 1.4 times as long as the same program in C++.</p>
+    <table class="bench">
+      <thead><tr><th>Running time in seconds</th><th>Fermi</th><th>C++</th><th>Rust</th></tr></thead>
+      <tbody><tr><td>Small objects (binary trees)</td><td>0.40</td><td>0.46</td><td>0.49</td></tr><tr><td>Parallel loop (Mandelbrot)</td><td>0.14</td><td>0.14</td><td>0.14</td></tr><tr><td>Floating point (planets)</td><td>0.13</td><td>0.12</td><td>0.11</td></tr><tr><td>Dictionaries (word count)</td><td>0.81</td><td>0.69</td><td>1.07</td></tr><tr><td>Integers (Collatz)</td><td>0.85</td><td>0.68</td><td>0.51</td></tr><tr><td>Sorting 3 million numbers</td><td>0.32</td><td>0.25</td><td>0.14</td></tr><tr><td>Neutron simulation</td><td>0.87</td><td>0.62</td><td>0.58</td></tr><tr><td>Lists (prime sieve)</td><td>0.30</td><td>0.16</td><td>0.18</td></tr><tr><td>Function calls (Fibonacci)</td><td>0.53</td><td>0.21</td><td>0.26</td></tr><tr><td>Text (building and parsing a table)</td><td>1.39</td><td>0.47</td><td>0.39</td></tr></tbody>
+    </table>
+    <p class="small">Fermi 0.6.2 release builds, GCC 13 with -O3 for C++, and Rust with opt-level 3. Median of three runs of the whole program on a 4-core cloud machine, running the Windows programs under Wine. Lower is better.</p>
+    <p><code>parallel for</code> distributes a loop over all CPU cores, and the compiler rejects loops that modify outer variables. Text processing is the weakest area at present, at about three times the running time of C++.</p>
+  </div>
+</section>
+
+<section id="compiling">
+  <h2>Compiling</h2>
+  <div>
+    <p class="lead">A double-click or one command turns a source file into an .exe. There are no build files to write and no other tools to install.</p>
+    <pre class="command" tabindex="0">fermi hello.fe               <span class="c"># compile and run</span>
+fermi build release hello.fe <span class="c"># make hello.exe for distribution</span></pre>
+    <dl>
+      <div><dt>Debug builds</dt><dd>The default. TinyCC compiles a small program in about 30 milliseconds, so it starts almost at once.</dd></div>
+      <div><dt>Release builds</dt><dd>GCC optimises the program for speed. This takes about half a second for a small program.</dd></div>
+      <div><dt>Small files</dt><dd>A debug build of a small program is a single .exe of about 50 KB.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="examples">
+  <h2>Examples</h2>
+  <div>
+    <div class="tabs" role="tablist" aria-label="Examples">
+      <button role="tab" id="tab-weather" aria-controls="ex-weather" aria-selected="true">CSV data</button>
+      <button role="tab" id="tab-pi" aria-controls="ex-pi" aria-selected="false">Parallel simulation</button>
+      <button role="tab" id="tab-shapes" aria-controls="ex-shapes" aria-selected="false">Enums and matching</button>
+    </div>
+    <div class="example" id="ex-weather" role="tabpanel" aria-labelledby="tab-weather"><div class="code"><p>weather.fe</p><pre tabindex="0"><code><span class=k>use</span> <span class=s>"std/csv"</span> <span class=k>as</span> csv
+<span class=k>use</span> <span class=s>"std/lists"</span> <span class=k>as</span> lists
+<span class=k>use</span> <span class=s>"std/stats"</span> <span class=k>as</span> stats
+
+<span class=k>let</span> week = csv.<span class=b>read</span>(<span class=s>"weather.csv"</span>)
+<span class=k>let</span> days = week.<span class=b>column</span>(<span class=s>"day"</span>)
+<span class=k>let</span> temps = week.<span class=b>numbers</span>(<span class=s>"temperature"</span>)
+
+<span class=b>print</span>(<span class=s>f"average: </span>{<span class=b>round</span>(stats.<span class=b>mean</span>(temps), <span class=n>1</span>)}<span class=s> °C"</span>)
+
+<span class=k>for</span> i <span class=k>in</span> <span class=n>0</span>..<span class=b>len</span>(days):
+    <span class=k>if</span> temps[i] &lt; <span class=n>0</span>:
+        <span class=b>print</span>(<span class=s>f"</span>{days[i]}<span class=s> was freezing: </span>{temps[i]}<span class=s> °C"</span>)
+
+<span class=b>print</span>(<span class=s>"rain this week:"</span>, <span class=b>round</span>(lists.<span class=b>sum</span>(week.<span class=b>numbers</span>(<span class=s>"rain"</span>)), <span class=n>1</span>), <span class=s>"mm"</span>)</code></pre></div><div class="code"><p>Output</p><pre tabindex="0">average: 1.1 °C
+Wednesday was freezing: -2.4 °C
+Thursday was freezing: -0.8 °C
+rain this week: 13.6 mm</pre></div></div>
+    <div class="example" id="ex-pi" role="tabpanel" aria-labelledby="tab-pi"><div class="code"><p>pi.fe</p><pre tabindex="0"><code><span class=c># throws random points at a square and counts those inside the circle</span>
+<span class=k>fn</span> <span class=b>hits</span>(points: <span class=t>int</span>) -&gt; <span class=t>int</span>:
+    <span class=k>var</span> n = <span class=n>0</span>
+    <span class=k>for</span> i <span class=k>in</span> <span class=n>0</span>..points:
+        <span class=k>let</span> x = <span class=b>random</span>()
+        <span class=k>let</span> y = <span class=b>random</span>()
+        <span class=k>if</span> x * x + y * y &lt; <span class=n>1.0</span>:
+            n += <span class=n>1</span>
+    <span class=k>return</span> n
+
+<span class=k>var</span> found: [<span class=t>int</span>] = []
+<span class=k>for</span> job <span class=k>in</span> <span class=n>0</span>..<span class=n>64</span>:
+    <span class=b>append</span>(found, <span class=n>0</span>)
+
+<span class=k>parallel</span> <span class=k>for</span> job <span class=k>in</span> <span class=n>0</span>..<span class=n>64</span>:       <span class=c># uses every CPU core</span>
+    found[job] = <span class=b>hits</span>(<span class=n>1000000</span>)
+
+<span class=k>var</span> total = <span class=n>0</span>
+<span class=k>for</span> n <span class=k>in</span> found:
+    total += n
+<span class=b>print</span>(<span class=s>"pi is about"</span>, <span class=b>round</span>(<span class=n>4.0</span> * total / <span class=n>64000000</span>, <span class=n>3</span>))</code></pre></div><div class="code"><p>Output</p><pre tabindex="0">pi is about 3.142</pre></div></div>
+    <div class="example" id="ex-shapes" role="tabpanel" aria-labelledby="tab-shapes"><div class="code"><p>shapes.fe</p><pre tabindex="0"><code><span class=k>enum</span> <span class=t>Shape</span>:
+    <span class=t>Circle</span>(radius: <span class=t>float</span>)
+    <span class=t>Rect</span>(width: <span class=t>float</span>, height: <span class=t>float</span>)
+
+    <span class=k>fn</span> <span class=b>area</span>(<span class=k>self</span>) -&gt; <span class=t>float</span>:
+        <span class=k>match</span> <span class=k>self</span>:
+            <span class=t>Circle</span>(r):
+                <span class=k>return</span> pi * r * r
+            <span class=t>Rect</span>(w, h):
+                <span class=k>return</span> w * h
+
+<span class=k>let</span> shapes = [<span class=t>Shape</span>.<span class=t>Circle</span>(<span class=n>1</span>), <span class=t>Shape</span>.<span class=t>Rect</span>(<span class=n>2</span>, <span class=n>3</span>), <span class=t>Shape</span>.<span class=t>Circle</span>(<span class=n>0.5</span>)]
+
+<span class=k>for</span> s <span class=k>in</span> <span class=b>sorted</span>(shapes, <span class=k>fn</span>(s): s.<span class=b>area</span>()):
+    <span class=b>print</span>(s, <span class=b>round</span>(s.<span class=b>area</span>(), <span class=n>2</span>))</code></pre></div><div class="code"><p>Output</p><pre tabindex="0">Shape.Circle(radius=0.5) 0.79
+Shape.Circle(radius=1.0) 3.14
+Shape.Rect(width=2.0, height=3.0) 6.0</pre></div></div>
+  </div>
+</section>
+
+<section id="errors">
+  <h2>Error messages</h2>
+  <div>
+    <p class="lead">Types, names and constants are checked at compile time. Index errors, integer overflow and missing files stop a running program with the file and line number.</p>
+    <div class="error"><pre tabindex="0"><code><span class=k>let</span> speed = <span class=n>10</span>
+speed = <span class=n>20</span></code></pre><p>constant.fe, line 2: error: 'speed' can't be changed: it was made with 'let' (or it's a loop variable or function parameter). Use 'var' if it needs to change</p></div>
+    <div class="error"><pre tabindex="0"><code><span class=k>let</span> age = <span class=s>"12"</span>
+<span class=b>print</span>(age + <span class=n>1</span>)</code></pre><p>types.fe, line 2: error: can't add text and an int; turn it into text first with str(...)</p></div>
+    <div class="error"><pre tabindex="0"><code><span class=k>let</span> marks = [<span class=n>3</span>, <span class=n>1</span>, <span class=n>2</span>]
+<span class=b>print</span>(marks[<span class=n>5</span>])</code></pre><p>Runtime error (index.fe:2): index 5 is outside the list (it has 3 items, so valid indexes are 0 to 2)</p></div>
+  </div>
+</section>
+
+<section id="included">
+  <h2>Included</h2>
+  <dl>
+    <div><dt><a href="learn.html#the-standard-library">Standard library</a></dt><dd>CSV, JSON, dates, statistics, random numbers, collections and text.</dd></div>
+    <div><dt><a href="learn.html#packages">Package manager</a></dt><dd>Installs packages from GitHub and records the exact version of each.</dd></div>
+    <div><dt><a href="learn.html#c-libraries">C interface</a></dt><dd>Calls functions in Windows and other C libraries without a wrapper.</dd></div>
+    <div><dt><a href="learn.html#your-first-program">VS Code extension</a></dt><dd>Highlighting, live error checking, completion and formatting. F5 runs the program.</dd></div>
+    <div><dt><a href="learn.html#debug-and-release">Both compilers</a></dt><dd>TinyCC and GCC are set up by the installer. Nothing else is needed.</dd></div>
+    <div><dt><a href="learn.html#updates">Updates</a></dt><dd>New versions are offered at sign-in and installed only with your consent.</dd></div>
+  </dl>
+</section>
+
+<section id="install">
+  <h2>Installation</h2>
+  <div>
+    <ol>
+      <li>Download <a href="https://github.com/gabrieleduww-lang/fermi-downloads/releases/latest/download/FermiSetup.exe">FermiSetup.exe</a> and open it. Administrator rights are not required. The setup also downloads GCC, about 25&nbsp;MB.</li>
+      <li>Create a file called <code>hello.fe</code> containing <code>print("Hello")</code>.</li>
+      <li>Double-click the file to compile it, or run <code>fermi hello.fe</code> in a terminal.</li>
+    </ol>
+    <p class="note"><strong>Windows SmartScreen.</strong> The installer does not have a code-signing certificate yet, so Windows may show "Windows protected your PC". Choose "More info", then "Run anyway". Every version is published on the <a href="https://github.com/gabrieleduww-lang/fermi-downloads/releases">releases page</a>.</p>
+    <p><a class="button" href="https://github.com/gabrieleduww-lang/fermi-downloads/releases/latest/download/FermiSetup.exe">Download for Windows</a></p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30">Fermi</a>
+  <nav><a href="learn.html">Guide</a><a href="https://github.com/gabrieleduww-lang/fermi-downloads/releases/latest/download/FermiSetup.exe">Download</a><a href="https://github.com/gabrieleduww-lang/fermi-downloads/releases">Releases</a></nav>
+  <p>Designed by Gabriel Špalovský and developed with Claude, Anthropic's AI assistant. Fermi uses <a href="https://bellard.org/tcc/">TinyCC</a> and <a href="https://gcc.gnu.org/">GCC</a>.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

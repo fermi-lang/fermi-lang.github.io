@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide - Fermi programming language</title>
+<meta name="claude:search" content="How to write programs in Fermi: a first program, structs, enums, functions, the standard library, packages, C libraries, parallel loops and errors.">
+<meta name="description" content="How to write programs in Fermi: a first program, structs, enums, functions, the standard library, packages, C libraries, parallel loops and errors.">
+<meta property="og:title" content="Guide - Fermi programming language">
+<meta property="og:description" content="How to write programs in Fermi: a first program, structs, enums, functions, the standard library, packages, C libraries, parallel loops and errors.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://fermi-lang.github.io/learn.html">
+<meta property="og:image" content="https://fermi-lang.github.io/icon-180.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30">Fermi</a>
+  <nav><a href="learn.html">Guide</a><a href="index.html#performance">Performance</a><a href="index.html#install">Install</a><a class="wide" href="https://github.com/gabrieleduww-lang/fermi-downloads/releases">Releases</a></nav>
+</header>
+<main id="main">
+<nav class="toc" aria-label="In this guide"><details open><summary>In this guide</summary><ul><li><a href="#your-first-program">Your first program</a></li><li><a href="#the-language-on-one-page">The language on one page</a></li><li><a href="#constants-text-and-sorting">Constants, text and sorting</a></li><li><a href="#methods">Methods</a></li><li><a href="#enums-and-match">Enums and match</a></li><li><a href="#functions-as-values">Functions as values</a></li><li><a href="#code-for-any-type">Code for any type</a></li><li><a href="#several-files">Several files</a></li><li><a href="#the-standard-library">The standard library</a></li><li><a href="#packages">Packages</a></li><li><a href="#c-libraries">C libraries</a></li><li><a href="#parallel-for">parallel for</a></li><li><a href="#try-catch">try / catch</a></li><li><a href="#debug-and-release">Debug and release</a></li><li><a href="#updates">Updates</a></li><li><a href="#tidy-code">Tidy code</a></li></ul></details></nav><article><h1>Guide</h1><h2 id="your-first-program">Your first program</h2>
+<p><a href="index.html#install">Install Fermi</a>, then make a file called <code>hello.fe</code> in any folder, with Notepad or VS Code:</p>
+<pre tabindex="0"><code><span class=k>let</span> name = <span class=b>input</span>(<span class=s>"What's your name? "</span>)
+<span class=b>print</span>(<span class=s>f"Hello, </span>{name}<span class=s>!"</span>)
+
+<span class=k>for</span> i <span class=k>in</span> <span class=n>1</span>..<span class=n>4</span>:
+    <span class=b>print</span>(i, <span class=s>"squared is"</span>, i * i)</code></pre>
+<p>There are four ways to run it. Use the one you like best.</p>
+<ul>
+<li><strong>Double-click it.</strong> A small window asks for a debug or a release build and makes <code>hello.exe</code> next to the file.</li>
+<li><strong>Right-click it</strong> and choose "Compile and run". On Windows 11 it's under "Show more options".</li>
+<li><strong>In a terminal,</strong> type <code>fermi hello.fe</code>.</li>
+<li><strong>In VS Code,</strong> open it and press F5. The installer offers to add Fermi to VS Code, with colours, live error checking and suggestions.</li>
+</ul>
+<p>Three things to know from this program: blocks are made with four spaces, as in Python. <code>1..4</code> counts 1, 2, 3 and stops before 4. And <code>f"..."</code> puts values inside text.</p>
+<h2 id="the-language-on-one-page">The language on one page</h2>
+<div class="scroll" tabindex="0"><table>
+
+<tbody>
+<tr>
+<td>Types</td>
+<td><code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code>, lists <code>[int]</code>, dictionaries <code>{str: float}</code>, your own <code>struct</code>s and <code>enum</code>s</td>
+</tr>
+<tr>
+<td>Variables</td>
+<td><code>let</code> (can't be changed), <code>var</code> (can be changed), <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code></td>
+</tr>
+<tr>
+<td>Control</td>
+<td><code>if / elif / else</code>, <code>match</code>, <code>while</code>, <code>for i in 0..10</code>, <code>for x in list</code>, <code>for key in dict</code>, <code>break</code>, <code>continue</code></td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td><code>parallel for i in 0..n:</code> runs the loop on every CPU core</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td><code>try:</code> ... <code>catch err:</code> catches any runtime error; <code>fail("message")</code> raises your own</td>
+</tr>
+<tr>
+<td>Functions</td>
+<td><code>fn name(a: int, b: float) -&gt; float:</code>; they can read top-level <code>let</code> values</td>
+</tr>
+<tr>
+<td>Modules</td>
+<td><code>use "other.fe"</code>, or <code>use "other.fe" as other</code> for <code>other.name</code></td>
+</tr>
+<tr>
+<td>Library</td>
+<td><code>use "std/json" as json</code> and more: dates, CSV, statistics, random numbers, sets, queues</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td><code>fn name(self):</code> inside a struct, called like <code>p.name()</code>; <code>var self</code> if it changes the struct</td>
+</tr>
+<tr>
+<td>Comparing</td>
+<td><code>==</code> and <code>!=</code> work on everything, including lists, dictionaries and structs; <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> on numbers</td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>f"x is {x}"</code> puts values inside text; <code>split</code>, <code>lines</code>, <code>join</code>, <code>trim</code>, <code>contains</code>, <code>replace</code>, <code>starts_with</code>, <code>ends_with</code>, <code>find</code>, <code>upper</code>, <code>lower</code>, <code>slice</code>, <code>is_int</code>, <code>is_float</code>, <code>ord</code> (the number of a letter), <code>chr</code> (the letter of a number)</td>
+</tr>
+<tr>
+<td>Files</td>
+<td><code>read_file</code>, <code>write_file</code>, <code>append_file</code>, <code>file_exists</code></td>
+</tr>
+<tr>
+<td>Lists and dictionaries</td>
+<td><code>sort</code>, <code>sorted</code>, <code>reverse</code>, <code>map</code>, <code>filter</code>, <code>append</code>, <code>pop</code>, <code>len</code>, <code>has</code>, <code>get</code>, <code>keys</code>, <code>values</code>, <code>remove</code></td>
+</tr>
+<tr>
+<td>Maths</td>
+<td><code>sqrt</code>, <code>pow</code>, <code>abs</code>, <code>min</code>, <code>max</code>, <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>atan2</code>, <code>exp</code>, <code>log</code> (natural), <code>log10</code>, <code>floor</code>, <code>ceil</code>, <code>round</code>, <code>pi</code>, <code>random</code>, <code>random_int</code></td>
+</tr>
+<tr>
+<td>Other</td>
+<td><code>print</code>, <code>input</code>, <code>str</code>, <code>int</code>, <code>float</code>, <code>seconds</code>, <code>local_time</code>, <code>memory</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="constants-text-and-sorting">Constants, text and sorting</h2>
+<pre tabindex="0"><code><span class=k>let</span> <span class=t>G</span> = <span class=n>9.81</span>                          <span class=c># functions can read top-level 'let' values</span>
+
+<span class=k>fn</span> <span class=b>fall</span>(t: <span class=t>float</span>) -&gt; <span class=t>float</span>:
+    <span class=k>return</span> <span class=n>0.5</span> * <span class=t>G</span> * t * t
+
+<span class=b>print</span>(<span class=s>f"fell </span>{<span class=b>round</span>(<span class=b>fall</span>(<span class=n>2.0</span>), <span class=n>2</span>)}<span class=s> m"</span>)   <span class=c># {{ and }} give plain braces</span>
+
+<span class=k>var</span> xs = [<span class=n>3</span>, <span class=n>1</span>, <span class=n>2</span>]
+<span class=k>let</span> ordered = <span class=b>sorted</span>(xs)              <span class=c># a new list; sort(xs) changes xs itself</span>
+<span class=b>print</span>(ordered == [<span class=n>1</span>, <span class=n>2</span>, <span class=n>3</span>])           <span class=c># true: == compares what's inside</span></code></pre>
+<h2 id="methods">Methods</h2>
+<pre tabindex="0"><code><span class=k>struct</span> <span class=t>Particle</span>:
+    x: <span class=t>float</span>
+    v: <span class=t>float</span>
+
+    <span class=k>fn</span> <span class=b>energy</span>(<span class=k>self</span>) -&gt; <span class=t>float</span>:          <span class=c># only reads the particle</span>
+        <span class=k>return</span> <span class=n>0.5</span> * <span class=k>self</span>.v * <span class=k>self</span>.v
+
+    <span class=k>fn</span> <span class=b>step</span>(<span class=k>var</span> <span class=k>self</span>, dt: <span class=t>float</span>):      <span class=c># 'var self': changes the particle</span>
+        <span class=k>self</span>.x += <span class=k>self</span>.v * dt
+
+<span class=k>var</span> p = <span class=t>Particle</span>(<span class=n>0</span>, <span class=n>2</span>)
+p.<span class=b>step</span>(<span class=n>0.5</span>)
+<span class=b>print</span>(p.x, p.<span class=b>energy</span>())                 <span class=c># 1.0 2.0</span></code></pre>
+<p>A method that changes its struct needs a <code>var</code> or a list or dictionary item (<code>particles[i].step(dt)</code>), so a <code>let</code> struct stays as it was made.</p>
+<h2 id="enums-and-match">Enums and match</h2>
+<pre tabindex="0"><code><span class=k>enum</span> <span class=t>Shape</span>:
+    <span class=t>Circle</span>(radius: <span class=t>float</span>)
+    <span class=t>Rect</span>(w: <span class=t>float</span>, h: <span class=t>float</span>)
+    <span class=t>Empty</span>
+
+    <span class=k>fn</span> <span class=b>area</span>(<span class=k>self</span>) -&gt; <span class=t>float</span>:
+        <span class=k>match</span> <span class=k>self</span>:
+            <span class=t>Circle</span>(r):
+                <span class=k>return</span> pi * r * r
+            <span class=t>Rect</span>(w, h):
+                <span class=k>return</span> w * h
+            <span class=t>Empty</span>:
+                <span class=k>return</span> <span class=n>0</span>
+
+<span class=k>let</span> shapes = [<span class=t>Shape</span>.<span class=t>Circle</span>(<span class=n>1</span>), <span class=t>Shape</span>.<span class=t>Rect</span>(<span class=n>2</span>, <span class=n>3</span>), <span class=t>Shape</span>.<span class=t>Empty</span>]
+<span class=k>for</span> s <span class=k>in</span> shapes:
+    <span class=b>print</span>(s, s.<span class=b>area</span>())</code></pre>
+<p>A <code>match</code> must cover every case, or end with <code>else:</code>; otherwise the program doesn't compile. Use <code>_</code> for a value you don't need, and <code>Red, Green:</code> for several cases at once. <code>match</code> also works on <code>int</code> and <code>str</code> values. A case can hold the enum itself, for trees and lists of any depth.</p>
+<h2 id="functions-as-values">Functions as values</h2>
+<pre tabindex="0"><code><span class=b>sort</span>(people, <span class=k>fn</span>(p): p.age)                     <span class=c># sort by any rule</span>
+<span class=k>let</span> names = <span class=b>map</span>(people, <span class=k>fn</span>(p): p.name)
+<span class=k>let</span> adults = <span class=b>filter</span>(people, <span class=k>fn</span>(p): p.age &gt;= <span class=n>18</span>)
+
+<span class=k>fn</span> <span class=b>adder</span>(n: <span class=t>int</span>) -&gt; <span class=k>fn</span>(<span class=t>int</span>) -&gt; <span class=t>int</span>:            <span class=c># a function that makes functions</span>
+    <span class=k>return</span> <span class=k>fn</span>(x): x + n
+<span class=k>let</span> add_ten = <span class=b>adder</span>(<span class=n>10</span>)
+<span class=b>print</span>(<span class=b>add_ten</span>(<span class=n>5</span>))</code></pre>
+<p><code>fn(x: int): x * 2</code> is a small function without a name. Its body is one value on the same line; for more, write a normal function and use its name, like <code>map(xs, double)</code>. The types can be left out where Fermi already knows them. <code>fn(int, str) -&gt; bool</code> is the type of such a value, for parameters, struct fields, lists and dictionaries. <code>sort</code> and <code>sorted</code> also take a rule with two parameters that says whether <code>a</code> comes before <code>b</code>.</p>
+<p>A <code>fn(...)</code> value keeps a copy of each variable it uses from around it, as it was when the value was made, and can't change it. A list or dictionary isn't copied, so changes to its items are seen by both.</p>
+<h2 id="code-for-any-type">Code for any type</h2>
+<pre tabindex="0"><code><span class=k>struct</span> <span class=t>Stack</span>[<span class=t>T</span>]:
+    items: [<span class=t>T</span>]
+
+    <span class=k>fn</span> <span class=b>push</span>(<span class=k>var</span> <span class=k>self</span>, x: <span class=t>T</span>):
+        <span class=b>append</span>(<span class=k>self</span>.items, x)
+
+<span class=k>fn</span> first[<span class=t>T</span>](xs: [<span class=t>T</span>]) -&gt; <span class=t>T</span>:
+    <span class=k>return</span> xs[<span class=n>0</span>]
+
+<span class=k>var</span> s: <span class=t>Stack</span>[<span class=t>int</span>] = <span class=t>Stack</span>([])
+s.<span class=b>push</span>(<span class=n>3</span>)
+<span class=b>print</span>(<span class=b>first</span>(s.items), <span class=b>first</span>([<span class=s>"a"</span>, <span class=s>"b"</span>]))</code></pre>
+<p><code>T</code> stands for any type. Functions, methods, structs and enums can have such types, and more than one (<code>Pair[A, B]</code>). Fermi works them out from the values or from the type you ask for; otherwise write them, like <code>first[int](xs)</code>. Each type gets its own C code, so this costs no speed. If the code can't work for a type, for example <code>+</code> on a struct, the error says which type it was and where it came from.</p>
+<h2 id="several-files">Several files</h2>
+<pre tabindex="0"><code><span class=k>use</span> <span class=s>"lib/geometry.fe"</span> <span class=k>as</span> geo   <span class=c># its names stay behind geo.</span>
+<span class=k>use</span> <span class=s>"util.fe"</span>                  <span class=c># its names come straight in</span>
+
+<span class=k>let</span> v: geo.<span class=t>Vec</span> = geo.<span class=t>Vec</span>(<span class=n>3</span>, <span class=n>4</span>)
+<span class=b>print</span>(geo.<span class=b>length</span>(v), geo.<span class=t>UNITS</span>)</code></pre>
+<p>With <code>as</code>, two files can both have a function, struct, enum or <code>let</code> with the same name. Without it, a name that comes from two files is an error. A file only sees its own names and those of the files it loads itself with <code>use</code> (and what those load without <code>as</code>). A loaded file can only contain <code>fn</code>, <code>struct</code>, <code>enum</code> and <code>let</code>.</p>
+<p>A function can read a top-level <code>let</code> only if it is called after that line has run, and Fermi checks this
+when it compiles. A top-level <code>var</code> stays private to the main program; pass it as a parameter instead.
+Values are always worked out from left to right, so <code>f(input("first? "), input("second? "))</code> asks the first question first.
+<code>1e9</code> and <code>2.5e-3</code> are floats. <code>round(x)</code> gives an int and <code>round(x, 2)</code> a float with 2 decimals. <code>str(x)</code> works on every type.
+A function with a return type must return on every path. If your program has its own function called
+<code>sort</code>, <code>round</code>, <code>log</code> and so on, it is used instead of the built-in one.</p>
+<h2 id="the-standard-library">The standard library</h2>
+<pre tabindex="0"><code><span class=k>use</span> <span class=s>"std/dates"</span> <span class=k>as</span> dates
+<span class=k>use</span> <span class=s>"std/stats"</span> <span class=k>as</span> stats
+
+<span class=b>print</span>(dates.<span class=b>today</span>().<span class=b>add</span>(<span class=n>30</span>).<span class=b>text</span>())
+<span class=b>print</span>(stats.<span class=b>mean</span>([<span class=n>1.5</span>, <span class=n>2</span>, <span class=n>4</span>]), stats.<span class=b>stdev</span>([<span class=n>1.5</span>, <span class=n>2</span>, <span class=n>4</span>]))</code></pre>
+<p>These files are written in Fermi and come with the compiler, so there is nothing to download. Their names have no <code>.fe</code> at the end, and like any other file they can be loaded with or without <code>as</code>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std/collections</code></td>
+<td><code>Stack</code>, <code>Queue</code>, <code>PriorityQueue</code>, <code>Set</code></td>
+</tr>
+<tr>
+<td><code>std/csv</code></td>
+<td>read and write CSV tables: <code>read(path)</code>, <code>t.column("name")</code>, <code>t.numbers("age")</code>, <code>t.save(path)</code></td>
+</tr>
+<tr>
+<td><code>std/dates</code></td>
+<td><code>date</code>, <code>today</code>, <code>now</code>, <code>parse</code>; <code>d.add(days)</code>, <code>d.add_months(n)</code>, <code>d.days_until(other)</code>, <code>d.weekday()</code>, <code>d.text()</code></td>
+</tr>
+<tr>
+<td><code>std/json</code></td>
+<td><code>parse(text)</code>; <code>j.at("key")</code>, <code>j.list()</code>, <code>j.text()</code>, <code>j.number()</code>, <code>j.write()</code>, <code>j.pretty()</code></td>
+</tr>
+<tr>
+<td><code>std/lists</code></td>
+<td><code>sum</code>, <code>product</code>, <code>fold</code>, <code>any</code>, <code>all</code>, <code>count</code>, <code>index_of</code>, <code>min_by</code>, <code>max_by</code>, <code>part</code>, <code>chunks</code>, <code>zip</code>, <code>flatten</code>, <code>unique</code>, <code>tally</code>, <code>group_by</code> and more</td>
+</tr>
+<tr>
+<td><code>std/math</code></td>
+<td><code>E</code>, <code>TAU</code>, <code>sign</code>, <code>clamp</code>, <code>hypot</code>, <code>gcd</code>, <code>lcm</code>, <code>factorial</code>, <code>choose</code>, <code>is_prime</code>, <code>linspace</code>, <code>integrate</code>, <code>slope</code>, <code>find_root</code> and more</td>
+</tr>
+<tr>
+<td><code>std/option</code></td>
+<td><code>Option</code> for a value that may be missing, <code>Result</code> for one that may have gone wrong; <code>to_int</code>, <code>to_float</code>, <code>lookup</code>, <code>find_where</code>, <code>attempt</code></td>
+</tr>
+<tr>
+<td><code>std/random</code></td>
+<td><code>uniform</code>, <code>normal</code>, <code>exponential</code>, <code>poisson</code>, <code>chance</code>, <code>pick</code>, <code>pick_weighted</code>, <code>shuffle</code>, <code>sample</code></td>
+</tr>
+<tr>
+<td><code>std/stats</code></td>
+<td><code>mean</code>, <code>median</code>, <code>stdev</code>, <code>variance</code>, <code>mean_error</code>, <code>quantile</code>, <code>correlation</code>, <code>fit_line</code>, <code>histogram</code></td>
+</tr>
+<tr>
+<td><code>std/text</code></td>
+<td><code>pad_left</code>, <code>pad_right</code>, <code>repeat</code>, <code>words</code>, <code>fixed</code> (a number with so many decimals) and more</td>
+</tr>
+</tbody>
+</table></div>
+<p>JSON numbers are read as <code>float</code> and written with up to 15 digits. Copying a <code>Stack</code>, <code>Queue</code>, <code>PriorityQueue</code> or <code>Set</code> into another variable doesn't copy the items, just as with lists.</p>
+<h2 id="packages">Packages</h2>
+<p>A package is Fermi code that someone shares on GitHub. In a terminal in your project's folder:</p>
+<pre tabindex="0"><code>fermi add user/shapes          <span class=c># the newest version</span>
+fermi add user/shapes@1.2      <span class=c># this version (a branch or a commit also works)</span>
+fermi update                   <span class=c># change all packages to their newest versions</span>
+fermi update user/shapes       <span class=c># only this one</span>
+fermi remove user/shapes
+fermi install                  <span class=c># download everything that fermi.packages lists</span></code></pre>
+<p>Then use it like any other file, without <code>.fe</code>:</p>
+<pre tabindex="0"><code><span class=k>use</span> <span class=s>"user/shapes"</span> <span class=k>as</span> shapes            <span class=c># shapes.fe in that package</span>
+<span class=k>use</span> <span class=s>"user/shapes/extra/round"</span> <span class=k>as</span> r     <span class=c># another file in it</span></code></pre>
+<p><code>fermi.packages</code> lists the packages of your project and the exact commit of each, so everyone who runs <code>fermi install</code>
+gets the same code. Keep that file with your project.</p>
+<p>The packages themselves are in one folder for all your projects: <code>.fermi\packages</code> in your user folder. A version is only downloaded once, and projects can use different versions of the same package. So
+<code>fermi remove</code> only takes a package out of your project. Don't change files in that folder; you can delete it to save
+space, and <code>fermi install</code> downloads what a project needs again. The installer lets you choose another folder;
+run it again to change it. That sets the environment variable <code>FERMI_PACKAGES</code>.
+Packages you already have don't move along: type <code>fermi install</code> in a project to download them to the new folder.</p>
+<p>If a package needs other packages, they come along. A project uses only one version of each: the one
+your project lists, or else the newest one that a package asks for.</p>
+<p><strong>To share your own code,</strong> put it in a public GitHub repository with a file that has the repository's name, like <code>shapes.fe</code>
+in <code>shapes</code>. Packages that it needs go in its own <code>fermi.packages</code>. Give it versions with tags like <code>v1.0</code> (on GitHub:
+Releases, Draft a new release). Without tags, people get the latest commit.</p>
+<p><strong>A package is a program someone else wrote.</strong> It can do everything your own program can, like reading and deleting files,
+so only add packages from people you trust.</p>
+<h2 id="c-libraries">C libraries</h2>
+<pre tabindex="0"><code><span class=k>extern</span> <span class=s>"user32"</span>:                       <span class=c># user32.dll, a part of Windows</span>
+    <span class=k>fn</span> <span class=t>MessageBoxW</span>(window: <span class=t>ptr</span>, text: <span class=t>wstr</span>, title: <span class=t>wstr</span>, kind: <span class=t>i32</span>) -&gt; <span class=t>i32</span> <span class=k>as</span> message_box
+
+<span class=k>extern</span> <span class=s>"c"</span>:                            <span class=c># the C library that every computer has</span>
+    <span class=k>struct</span> <span class=t>Division</span>:
+        quotient: <span class=t>i32</span>
+        rest: <span class=t>i32</span>
+    <span class=k>fn</span> <span class=b>div</span>(a: <span class=t>i32</span>, b: <span class=t>i32</span>) -&gt; <span class=t>Division</span>
+    <span class=k>fn</span> <span class=b>frexp</span>(x: <span class=t>f64</span>, exponent: [<span class=t>i32</span>]) -&gt; <span class=t>f64</span>
+
+<span class=b>message_box</span>(<span class=n>0</span>, <span class=s>"Hello from Fermi"</span>, <span class=s>"Fermi"</span>, <span class=n>0</span>)
+<span class=b>print</span>(<span class=b>div</span>(<span class=n>17</span>, <span class=n>5</span>).rest)</code></pre>
+<p>An <code>extern</code> lists the structs and functions of a C library that you want to use, as its documentation shows them.
+After that they work like any other struct or function. <code>"raylib"</code> means <code>raylib.dll</code>; you can also write a full file name, and several names (<code>extern "a.dll", "b.dll":</code>) are tried in order.
+Fermi looks next to your <code>.fe</code> file first, then where the system keeps its libraries. The library must be a 64-bit one.
+<code>as</code> gives a function another name in your program.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>In the <code>extern</code></th>
+<th>In C</th>
+<th>In Fermi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i8</code> <code>i16</code> <code>i32</code> <code>i64</code>, <code>u8</code> <code>u16</code> <code>u32</code> <code>u64</code></td>
+<td>whole numbers of that many bits (<code>int</code> is <code>i32</code>; <code>u</code>: never negative)</td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>f32</code>, <code>f64</code></td>
+<td><code>float</code>, <code>double</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>bool</code> (Windows' own <code>BOOL</code> is <code>i32</code>)</td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>const char*</code></td>
+<td><code>str</code></td>
+</tr>
+<tr>
+<td><code>wstr</code></td>
+<td><code>const wchar_t*</code>, the text of most Windows functions</td>
+<td><code>str</code></td>
+</tr>
+<tr>
+<td><code>ptr</code></td>
+<td>any pointer; 0 is <code>NULL</code></td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>[i32]</code>, <code>[u8]</code>, <code>[Color]</code> ...</td>
+<td>a pointer to that many values</td>
+<td>a list</td>
+</tr>
+<tr>
+<td>a struct from an <code>extern</code></td>
+<td>the same struct, with its fields in the same order</td>
+<td>a struct</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A number that doesn't fit, a missing library and a missing function are normal errors that <code>catch</code> can handle.</li>
+<li>C can change the items of a list, so a list with one item also works for a C function that gives back an extra value
+  through a pointer. The list has to be long enough already.</li>
+<li><strong>Fermi can't check what you write in an <code>extern</code>.</strong> A wrong type or a list that is too short can crash the program
+  or give wrong results, without a line number.</li>
+<li>C may only use a text or list during the call. Memory that C has to keep must come from C (like <code>malloc</code>).</li>
+<li>Inside <code>parallel for</code>, only call C functions that several threads may use at the same time.</li>
+<li>Not possible yet: giving C a function to call back, functions with <code>...</code> like <code>printf</code>, and arrays inside structs.</li>
+</ul>
+<h2 id="parallel-for">parallel for</h2>
+<pre tabindex="0"><code><span class=k>var</span> results: [<span class=t>float</span>] = []
+<span class=k>for</span> i <span class=k>in</span> <span class=n>0</span>..n:
+    <span class=b>append</span>(results, <span class=n>0.0</span>)
+<span class=k>parallel</span> <span class=k>for</span> i <span class=k>in</span> <span class=n>0</span>..n:
+    results[i] = <span class=b>simulate</span>(i)      <span class=c># each item runs on one of the CPU cores</span></code></pre>
+<p>The loop body can read every variable around it, call functions, and make its own text, lists
+and dictionaries. Each item should write to its own slot, like <code>results[i] = ...</code>. To keep threads
+from breaking each other's data, Fermi refuses (when it compiles) to change outer variables, to
+<code>append</code>/<code>pop</code>/<code>remove</code> on outer lists and dictionaries, or to pass them to a function that does.
+<code>print</code> lines never get mixed up but can come in any order, and <code>random()</code> is safe to use.
+The garbage collector keeps running while the threads work. Set <code>FERMI_THREADS</code> to choose how many threads.</p>
+<h2 id="try-catch">try / catch</h2>
+<pre tabindex="0"><code><span class=k>try</span>:
+    <span class=k>let</span> age = <span class=t>int</span>(<span class=b>input</span>(<span class=s>"Age? "</span>))
+    <span class=k>if</span> age &lt; <span class=n>0</span>:
+        <span class=b>fail</span>(<span class=s>"an age can't be negative"</span>)
+<span class=k>catch</span> err:
+    <span class=b>print</span>(<span class=s>"Sorry:"</span>, err)        <span class=c># err is the error's message</span></code></pre>
+<p>Any runtime error (a bad index, a missing key or file, division by zero, overflow, endless recursion,
+or your own <code>fail(...)</code>) jumps to the nearest <code>catch</code>, even from deep inside functions or from a thread
+of a <code>parallel for</code>. Without a <code>try</code>, the program stops with the file and line number as before.</p>
+<h2 id="debug-and-release">Debug and release</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Debug (the default)</th>
+<th>Release</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Good for</td>
+<td>writing and trying your program</td>
+<td>the finished program</td>
+</tr>
+<tr>
+<td>Compiles</td>
+<td>in a moment, with TinyCC</td>
+<td>more slowly, with GCC</td>
+</tr>
+<tr>
+<td>The program</td>
+<td>runs well</td>
+<td>runs several times faster if it calculates a lot</td>
+</tr>
+</tbody>
+</table></div>
+<pre tabindex="0"><code>fermi hello.fe                 <span class=c># debug: compile and run</span>
+fermi release hello.fe         <span class=c># release: compile and run</span>
+fermi build hello.fe           <span class=c># debug: only make hello.exe</span>
+fermi build release hello.fe   <span class=c># release: only make hello.exe</span></code></pre>
+<p>You can also type <code>debug</code>, and the word can come after the file name too. A double-click on a <code>.fe</code> file opens a window with a Debug and a Release button. TinyCC comes with Fermi, and the installer downloads GCC. If that didn't work, for example without internet, the first release build downloads it. Updates only download GCC again when Fermi needs a newer one.</p>
+<h2 id="updates">Updates</h2>
+<p>Fermi looks for a new version when you sign in. If there is one, a small window says what's new and asks: "Install now", "Later" (asks again tomorrow) or "Skip" (waits for the version after it). The check looks once and closes again, so nothing keeps running, and it sends nothing about you or your programs. If your computer is rarely switched off, compiling a program starts the same check, at most every four hours.</p>
+<p><code>fermi upgrade</code> gets the newest version at any time. (<code>fermi update</code> is for the <a href="#packages">packages</a> of a project.) Close programs that you started with Fermi first: an update never stops them, but says that Fermi is busy.</p>
+<p>To turn the check off, untick it when you run the installer, or switch Fermi off in the Windows settings under Apps &gt; Startup.</p>
+<h2 id="tidy-code">Tidy code</h2>
+<pre tabindex="0"><code>fermi format hello.fe          <span class=c># one file</span>
+fermi format .                 <span class=c># every .fe file in this folder and the folders in it</span>
+fermi format . --check         <span class=c># only say which files aren't tidy</span></code></pre>
+<p><code>fermi format</code> changes only the spaces: 4 for each level, one around operators, none inside brackets, and at most two empty lines in a row. Tabs at the start of a line become spaces. Lines are never split or joined, comments stay in line with each other, and a file with a mistake in it is left as it is. In VS Code, it's Format Document (Shift+Alt+F), or at every save if you turn on Format On Save in the settings.</p></article>
+</main>
+<footer>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30">Fermi</a>
+  <nav><a href="learn.html">Guide</a><a href="https://github.com/gabrieleduww-lang/fermi-downloads/releases/latest/download/FermiSetup.exe">Download</a><a href="https://github.com/gabrieleduww-lang/fermi-downloads/releases">Releases</a></nav>
+  <p>Designed by Gabriel Špalovský and developed with Claude, Anthropic's AI assistant. Fermi uses <a href="https://bellard.org/tcc/">TinyCC</a> and <a href="https://gcc.gnu.org/">GCC</a>.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
