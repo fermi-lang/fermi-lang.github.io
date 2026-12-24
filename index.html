@@ -14,19 +14,20 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="icon-180.png">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to the text</a>
 <header>
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30">Fermi</a>
-  <nav><a href="learn.html">Guide</a><a href="index.html#performance">Performance</a><a href="index.html#install">Install</a><a class="wide" href="https://github.com/gabrieleduww-lang/fermi-downloads/releases">Releases</a></nav>
+  <nav><a href="learn.html">Guide</a><a href="index.html#performance">Performance</a><a href="index.html#install">Install</a><a class="wide" href="https://github.com/gabrieleduww-lang/fermi-downloads/releases">Releases</a><button id="theme" type="button" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></nav>
 </header>
 <main id="main">
 <section class="hero">
   <div class="words">
     <h1>A compiled language with Python-like syntax</h1>
-    <p class="lead">Fermi is a statically typed programming language that compiles to native Windows programs. The syntax is derived from Python. In most of our benchmarks, release builds run close to the speed of C++ and Rust.</p>
+    <p class="lead">Fermi is a statically typed programming language that compiles to native Windows programs. The syntax is derived from Python. In our benchmarks, release builds run at about the speed of C++ and Rust.</p>
     <p>Fermi is designed for simulations, data processing, numerical work and small tools.</p>
     <p class="actions"><a class="button" href="https://github.com/gabrieleduww-lang/fermi-downloads/releases/latest/download/FermiSetup.exe">Download for Windows</a><a href="learn.html">Read the guide</a></p>
     <p class="small">64-bit Windows, 2.5 MB, free of charge</p>
@@ -85,13 +86,14 @@ isotopes = [
 <section id="performance">
   <h2>Performance</h2>
   <div>
-    <p class="lead">In seven of ten benchmark programs, a Fermi release build took between 0.9 and 1.4 times as long as the same program in C++.</p>
+    <p class="lead">Across ten benchmark programs, Fermi release builds run at about the speed of C++ and Rust, with bounds and overflow checks switched on.</p>
     <table class="bench">
       <thead><tr><th>Running time in seconds</th><th>Fermi</th><th>C++</th><th>Rust</th></tr></thead>
-      <tbody><tr><td>Small objects (binary trees)</td><td>0.40</td><td>0.46</td><td>0.49</td></tr><tr><td>Parallel loop (Mandelbrot)</td><td>0.14</td><td>0.14</td><td>0.14</td></tr><tr><td>Floating point (planets)</td><td>0.13</td><td>0.12</td><td>0.11</td></tr><tr><td>Dictionaries (word count)</td><td>0.81</td><td>0.69</td><td>1.07</td></tr><tr><td>Integers (Collatz)</td><td>0.85</td><td>0.68</td><td>0.51</td></tr><tr><td>Sorting 3 million numbers</td><td>0.32</td><td>0.25</td><td>0.14</td></tr><tr><td>Neutron simulation</td><td>0.87</td><td>0.62</td><td>0.58</td></tr><tr><td>Lists (prime sieve)</td><td>0.30</td><td>0.16</td><td>0.18</td></tr><tr><td>Function calls (Fibonacci)</td><td>0.53</td><td>0.21</td><td>0.26</td></tr><tr><td>Text (building and parsing a table)</td><td>1.39</td><td>0.47</td><td>0.39</td></tr></tbody>
+      <tbody><tr><td>Sorting 3 million numbers</td><td>0.12</td><td>0.26</td><td>0.14</td></tr><tr><td>Integers (Collatz)</td><td>0.52</td><td>0.65</td><td>0.51</td></tr><tr><td>Function calls (Fibonacci)</td><td>0.15</td><td>0.17</td><td>0.28</td></tr><tr><td>Neutron simulation</td><td>0.53</td><td>0.62</td><td>0.58</td></tr><tr><td>Small objects (binary trees)</td><td>0.37</td><td>0.39</td><td>0.41</td></tr><tr><td>Parallel loop (Mandelbrot)</td><td>0.11</td><td>0.11</td><td>0.11</td></tr><tr><td>Floating point (planets)</td><td>0.12</td><td>0.12</td><td>0.10</td></tr><tr><td>Dictionaries (word count)</td><td>0.59</td><td>0.56</td><td>0.67</td></tr><tr><td>Lists (prime sieve)</td><td>0.15</td><td>0.13</td><td>0.16</td></tr><tr><td>Text (building and parsing a table)</td><td>0.47</td><td>0.39</td><td>0.34</td></tr></tbody>
     </table>
-    <p class="small">Fermi 0.6.2 release builds, GCC 13 with -O3 for C++, and Rust with opt-level 3. Median of three runs of the whole program on a 4-core cloud machine, running the Windows programs under Wine. Lower is better.</p>
-    <p><code>parallel for</code> distributes a loop over all CPU cores, and the compiler rejects loops that modify outer variables. Text processing is the weakest area at present, at about three times the running time of C++.</p>
+    <p class="small">Fermi 0.6.3 release builds, GCC 13 with -O3 for C++, and Rust with opt-level 3. Median of five runs of the whole program on a 4-core cloud machine, running the Windows programs under Wine. Lower is better.</p>
+    <p>The programs took between 0.5 and 1.2 times as long as in C++, and between 0.5 and 1.4 times as long as in Rust. Not everything is that close yet: in three further tests, with matrices, lists of structs and splitting text into words, Fermi took 1.4 to 2 times as long as C++.</p>
+    <p><code>parallel for</code> distributes a loop over all CPU cores, and the compiler rejects loops that modify outer variables.</p>
   </div>
 </section>
 

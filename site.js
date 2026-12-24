@@ -1,3 +1,25 @@
+// The light and dark mode switch. Until someone uses it, the site follows the computer's setting.
+{
+  const root = document.documentElement, button = document.getElementById('theme');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+  const label = () => { button.title = isDark() ? 'Switch to light mode' : 'Switch to dark mode'; button.setAttribute('aria-label', button.title); };
+  button.addEventListener('click', () => {
+    const theme = isDark() ? 'light' : 'dark';
+    root.dataset.theme = theme;
+    label();
+    dispatchEvent(new Event('themechange'));
+    try {
+      // the same as the computer's setting: follow that again next time
+      if ((theme === 'dark') === system.matches) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', theme);
+    } catch {}
+  });
+  system.addEventListener('change', () => { label(); dispatchEvent(new Event('themechange')); });
+  label();
+  button.hidden = false;
+}
+
 // Tabs for the examples. Without this script, all examples are shown below each other.
 {
   const tabs = [...document.querySelectorAll('[role=tab]')];
@@ -123,6 +145,7 @@
       if (visible && !still.matches) { step(clock += dt); draw(clock); }
       requestAnimationFrame(frame);
     }
+    addEventListener('themechange', () => draw(clock));
     const resized = new ResizeObserver(size);
     resized.observe(canvas);
     const seen = new IntersectionObserver(list => { visible = list[0].isIntersecting; });
